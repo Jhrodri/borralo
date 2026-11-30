@@ -1,0 +1,135 @@
+/* ESTILOS: CSS normal. Las animaciones (aire, balanceo, estrellas) están aquí. */
+* { box-sizing: border-box; }
+
+:root {
+  --fondo: #eef2ec;
+  --tarjeta: #ffffff;
+  --texto: #1d2a22;
+  --suave: #66756a;
+  --verde: #2f6b35;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+.app { max-width: 1000px; margin: 0 auto; padding: 1.5rem 1rem 3rem; }
+
+/* Cabecera */
+.cabecera { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 1rem; }
+.cabecera h1 { margin: 0; color: var(--verde); font-size: 2rem; }
+.cabecera p { margin: 0.25rem 0 0; color: var(--suave); }
+.reloj {
+  font-variant-numeric: tabular-nums;
+  font-size: 2.2rem; font-weight: 700;
+  background: var(--texto); color: #fff;
+  padding: 0.3rem 0.9rem; border-radius: 12px;
+}
+
+/* Escena */
+.escena { border-radius: 16px; overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+.escena svg { display: block; width: 100%; height: auto; }
+
+/* Indicadores */
+.indicadores {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 0.75rem; margin: 1rem 0;
+}
+.indicador {
+  background: var(--tarjeta); border-radius: 12px; padding: 0.85rem 1rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07); display: flex; flex-direction: column; gap: 0.35rem;
+}
+.indicador-titulo { font-size: 0.8rem; color: var(--suave); text-transform: uppercase; letter-spacing: 0.04em; }
+.indicador-valor { font-size: 1.6rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.indicador-valor small { font-size: 0.9rem; font-weight: 500; color: var(--suave); }
+.indicador-nota { font-size: 0.85rem; font-weight: 600; }
+.barra { height: 6px; background: #e4e9e3; border-radius: 99px; overflow: hidden; }
+.barra-relleno { height: 100%; border-radius: 99px; transition: width 0.2s, background 0.4s; }
+
+/* Controles */
+.controles {
+  background: var(--tarjeta); border-radius: 14px; padding: 1rem 1.25rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 1.25rem 2rem; align-items: center;
+}
+.control { display: flex; flex-direction: column; gap: 0.5rem; font-size: 0.95rem; }
+.control span strong { float: right; }
+.control input[type="range"] { width: 100%; accent-color: var(--verde); }
+.control-tiempo { flex-direction: row; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+
+.boton {
+  border: none; background: var(--verde); color: #fff; font-size: 1rem; font-weight: 600;
+  padding: 0.6rem 1rem; border-radius: 10px; cursor: pointer;
+}
+.boton:hover { filter: brightness(1.1); }
+.velocidades { display: flex; gap: 0.35rem; }
+.chip {
+  border: 1px solid #cfd8cf; background: #fff; border-radius: 99px;
+  padding: 0.3rem 0.6rem; cursor: pointer; font-weight: 600; color: var(--suave);
+}
+.chip.activo { background: var(--texto); color: #fff; border-color: var(--texto); }
+
+/* Interruptor */
+.interruptor {
+  display: flex; align-items: center; gap: 0.6rem; border: none; background: none; cursor: pointer;
+  padding: 0; font-size: 0.95rem; color: var(--texto);
+}
+.interruptor-bola {
+  width: 46px; height: 26px; border-radius: 99px; background: #cfd8cf; position: relative; transition: background 0.3s;
+}
+.interruptor-bola::after {
+  content: ''; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+  border-radius: 50%; background: #fff; transition: transform 0.3s; box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+.interruptor.on .interruptor-bola { background: var(--verde); }
+.interruptor.on .interruptor-bola::after { transform: translateX(20px); }
+
+/* Gráfica */
+.grafica {
+  margin-top: 1rem; background: var(--tarjeta); border-radius: 14px; padding: 1rem 1.25rem 0.5rem;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.07);
+}
+.grafica-cabecera { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; }
+.grafica h2 { margin: 0; font-size: 1.05rem; }
+.leyenda { display: flex; gap: 1rem; font-size: 0.85rem; color: var(--suave); }
+.leyenda i { display: inline-block; width: 14px; height: 4px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
+.grafica svg { width: 100%; height: auto; display: block; }
+.rejilla { stroke: #e4e9e3; }
+.eje { font-size: 12px; fill: var(--suave); }
+
+footer { margin-top: 2rem; text-align: center; color: #93a093; font-size: 0.85rem; }
+
+/* ---------- ANIMACIONES ---------- */
+/* Aire saliendo por las ventanas */
+.aire {
+  stroke-dasharray: 20 200;
+  animation-name: subir;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+@keyframes subir {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -220; }
+}
+
+/* Balanceo de las plantas */
+.balanceo { animation: balanceo 4s ease-in-out infinite; }
+@keyframes balanceo {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.5deg); }
+}
+
+/* Parpadeo de estrellas */
+.estrella { animation: parpadeo 2.5s ease-in-out infinite; }
+@keyframes parpadeo {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+@media (max-width: 600px) {
+  .cabecera h1 { font-size: 1.5rem; }
+  .reloj { font-size: 1.5rem; }
+}
